@@ -13,6 +13,14 @@ public class KeypadOpen : MonoBehaviour
 
     void Update()
     {
+        if (passwordController == null) return;
+
+        // パネルが開いている間はクリック判定しない
+        if (passwordController.passwordPanel.activeSelf) return;
+
+        if (Mouse.current == null) return;
+        if (mainCamera == null) return;
+
         // マウスが存在するか確認
         if (Mouse.current == null) return;
 

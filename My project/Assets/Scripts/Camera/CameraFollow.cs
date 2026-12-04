@@ -12,6 +12,8 @@ public class CameraFollow : MonoBehaviour
     private float rotationX;
     private float rotationY;
 
+    private bool canRotate = true;
+
     void Start()
     {
         offset = transform.position - target.position;
@@ -26,6 +28,7 @@ public class CameraFollow : MonoBehaviour
     // カーソルの表示・非表示を切り替える
     public void SetCursorState(bool showCursor)
     {
+        canRotate = !showCursor;
         if (showCursor)
         {
             Cursor.lockState = CursorLockMode.None;
@@ -33,15 +36,19 @@ public class CameraFollow : MonoBehaviour
         }
         else
         {
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-            //Cursor.lockState = CursorLockMode.Locked;
-            //Cursor.visible = false;
+            //Cursor.lockState = CursorLockMode.None;
+            //Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
         }
     }
 
     void Update()
-    {
+    {        
+        // 視点操作が禁止されていたら終了
+        if (!canRotate) return;
+        if (Mouse.current == null) return;
+
         //マウス入力
         float mouseX = Mouse.current.delta.x.ReadValue();
         float mouseY = Mouse.current.delta.y.ReadValue();

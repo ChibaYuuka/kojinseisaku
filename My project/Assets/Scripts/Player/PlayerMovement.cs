@@ -12,6 +12,7 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 inputDirection;
     private Vector3 movement;
     private Quaternion rotation;
+    public bool canMove = true;
 
     void Start()
     {
@@ -20,6 +21,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (!canMove) return;
         Vector3 cameraForward = cameraTransfrom.forward;
         Vector3 cameraRight = cameraTransfrom.right;
 
