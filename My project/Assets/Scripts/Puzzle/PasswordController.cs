@@ -7,6 +7,7 @@ public class PasswordController : MonoBehaviour
     public GameObject passwordPanel;
     public TMP_Text passwordText;
     public TMP_Text messageText;
+    public Transform shutter;
 
     public string correctPassword = "253264";
     public CameraFollow cameraFollow;
@@ -84,7 +85,7 @@ public class PasswordController : MonoBehaviour
 
         messageText.text = "正解！扉が開いた！";
 
-        // ここに扉を開ける処理を追加
+        shutter.position += new Vector3(0, 5, 0);
 
         yield return new WaitForSeconds(messageDuration);
 
